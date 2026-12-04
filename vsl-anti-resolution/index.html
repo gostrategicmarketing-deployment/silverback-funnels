@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Anti-Resolution | Silverback Coaching</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#fff;--mute:#b9b9b9;--line:#262626;--card:#0d0d0d;--pink:#FF00EA;--flag:#ffe14d}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body.lock{overflow:hidden}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;z-index:99;font-weight:700}
+.skip:focus{left:8px}
+fieldset{border:0;margin:16px 0 0;padding:0}
+legend{font-weight:700;font-size:14px;padding:0;margin-bottom:6px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.wide{max-width:1040px;margin:0 auto;padding:0 16px}
+.eyebrow{color:var(--pink);font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+h1,h2,h3{font-weight:900;text-transform:uppercase;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,8vw,64px)}
+h2{font-size:clamp(26px,5.6vw,42px)}
+h3{font-size:18px;letter-spacing:.02em}
+.pink{color:var(--pink)}
+.mute{color:var(--mute)}
+.center{text-align:center}
+header{padding:20px 0 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+.mark{width:34px;height:34px;border:2px solid var(--pink);border-radius:8px;display:grid;place-items:center;color:var(--pink);font-weight:900;font-size:13px;letter-spacing:0}
+.hero{padding:44px 0 28px;text-align:center}
+.hero h1{margin:14px 0 14px}
+.hero p.sub{font-size:20px;margin:0 auto;max-width:520px}
+.rule{width:56px;height:3px;background:var(--pink);margin:16px auto}
+.video{position:relative;margin:28px auto 0;aspect-ratio:16/9;background:linear-gradient(135deg,#120012,#000 55%,#1a0018);border:1px solid #3a003a;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.video .play{width:76px;height:76px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.video .play:after{content:"";border-left:22px solid #000;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.video .cap{position:absolute;left:0;right:0;bottom:12px;font-size:12px;color:var(--mute);text-align:center;padding:0 12px}
+.btn{display:inline-block;background:var(--pink);color:#000;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:17px;padding:18px 34px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.1)}
+.btn.block{display:block;width:100%;text-align:center}
+.micro{font-size:13px;color:var(--mute);margin-top:10px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{margin-bottom:18px}
+section p{margin:0 0 14px}
+.grid{display:grid;gap:12px;margin-top:22px}
+@media(min-width:720px){.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g2{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card .n{color:var(--pink);font-weight:900;font-size:13px;letter-spacing:.14em}
+.card h3{margin:6px 0 6px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.line{font-size:clamp(22px,4.4vw,30px);font-weight:800;line-height:1.2;margin:24px 0}
+.steps{display:grid;gap:0;margin-top:22px}
+.step{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.step b{color:var(--pink);font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.14em}
+.list{list-style:none;padding:0;margin:18px 0 0}
+.list li{padding:14px 0 14px 34px;border-top:1px solid var(--line);position:relative}
+.list li:before{content:"";position:absolute;left:4px;top:21px;width:12px;height:12px;background:var(--pink);border-radius:2px}
+.list li strong{display:block}
+.list li span{color:var(--mute);font-size:15px}
+.two{display:grid;gap:12px}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+.fit{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card)}
+.fit h3{margin-bottom:8px}
+details{border-top:1px solid var(--line);padding:0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;list-style:none;padding:16px 0;min-height:48px}
+details p{padding-bottom:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--pink);font-weight:900}
+details[open] summary:after{content:"-"}
+details p{margin:10px 0 0;color:var(--mute)}
+.final{text-align:center;padding:72px 0}
+footer{padding:36px 0 120px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+footer a{margin-right:14px}
+/* review flags */
+.flag{display:none;background:var(--flag);color:#111;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle;text-transform:none;letter-spacing:0;font-style:normal}
+body.review .flag{display:inline-block}
+.slot{display:none}
+.revonly{display:none}
+body.review .revonly{display:block}
+body.review .slot{display:block;border:2px dashed var(--flag);border-radius:12px;padding:18px;margin-top:22px;background:#171400}
+.slot h3{color:var(--flag)}
+.tog{position:fixed;left:12px;bottom:12px;z-index:30;background:#222;color:#fff;border:1px solid #555;border-radius:999px;padding:9px 14px;font:600 12px Inter,sans-serif;cursor:pointer}
+.stick{position:fixed;left:0;right:0;bottom:0;background:#000d;border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:20;backdrop-filter:blur(8px)}
+@media(max-width:719px){.stick{display:block}.tog{bottom:70px}}
+/* application modal */
+.modal{position:fixed;inset:0;background:#000e;display:none;z-index:50;overflow:auto;padding:20px 16px}
+.modal.on{display:block}
+.panel{max-width:620px;margin:0 auto;background:#0a0a0a;border:1px solid #3a003a;border-radius:14px;padding:24px}
+.panel h2{font-size:30px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+input,textarea,select{width:100%;background:#000;color:#fff;border:1px solid #3a3a3a;border-radius:8px;padding:13px;font:inherit;font-size:16px}
+textarea{min-height:76px}
+.x{float:right;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;min-width:44px;min-height:44px}
+.chk{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute);margin-top:6px;min-height:44px}
+.chk input{width:22px;height:22px;flex:none;margin:0}
+.done{display:none}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wide"><div class="brand"><span class="mark">SB</span>Silverback Coaching</div></div></header>
+
+<main id="main">
+<section class="hero" style="border:0">
+  <div class="wrap">
+    <div class="eyebrow">Men's health and performance coaching &middot; The Anti-Resolution</div>
+    <h1 style="font-size:clamp(30px,6.4vw,52px)">The more successful you get, the fewer people tell you the truth. <span class="pink" style="white-space:nowrap">I will.</span></h1>
+    <div class="rule"></div>
+    <p class="sub">I'm Ali Gilbert. I coach men who run hedge funds, private equity firms and their own companies. The biggest request I get from our guys? They don't want to have to think. So my team and I run training, food and recovery as one plan, and coordinate lab work with licensed providers.<span class="flag">v4 voice pass 2026-11-28: headline is Ali's own line, cleaned of profanity and turned to "you" (Instagram post A: "The more successful they become, the fewer people tell them the truth."). v3's "You don't need one more thing to manage" was the owners' finding, not her words. Line two names the avatar. Ali's request line verbatim, call 2026-11-20</span></p>
+    <p style="font-weight:700;margin:20px 0 0;font-size:15px">Watch this first. It's about seven minutes.</p>
+    <div class="video" role="img" aria-label="VSL placeholder">
+      <div class="play"></div>
+      <div class="cap"><span class="flag">VIDEO SLOT: VSL v7 (2026-11-27 - DM Intelligence Updates/VSL-SCRIPT-v7.md), about six minutes, not yet filmed. Captions on, autoplay off.</span></div>
+    </div>
+    <div style="margin-top:26px"><a class="btn" href="#apply" data-apply>Apply for January</a>
+    <div class="micro">Onboard in December. Coaching begins in January.<span class="flag">REQUIRES APPROVAL for paid traffic: dates. Ali launched the offer with these dates (call 2026-11-20); Josh signs off on ad use</span></div></div>
+    <p class="line pink" style="margin:34px 0 6px;font-size:clamp(18px,4vw,24px)">Every year the whole fitness industry says, "Don't wait until January." I'm doing the polar opposite.<span class="flag">Ali verbatim, call 2026-11-20, profanity removed</span></p>
+    <p class="mute" style="margin:0">Enjoy December. Just don't spend it deciding. Apply in December and January is day one of coaching. Apply in January and January is paperwork.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <div class="eyebrow">Two kinds of guys apply</div>
+    <h2>Neither one is lazy.</h2>
+    <div class="two" style="margin-top:22px">
+      <div class="fit"><h3 class="pink">He's already doing the work</h3><p style="margin:0">He trains. He eats pretty clean. He's had the bloodwork done. And it's just not showing up. So he tries to earn it by suffering harder. More cardio, more fasting, less food. High performers are exceptionally good at turning punishment into a performance strategy. That's not the answer. Someone looking at the whole picture is.<span class="flag">v4: Ali's Instagram post A, verbatim in part</span></p></div>
+      <div class="fit"><h3 class="pink">He knows exactly what to do</h3><p style="margin:0">And then the week happens. Flights, dinners, the kids, a deal. His calendar became a crime scene, and by Wednesday the plan is gone. He doesn't need another lecture. He needs a plan built for the week he actually has.<span class="flag">v4: "Your calendar became a crime scene", Ali's Instagram caption, moved to "his"</span></p></div>
+    </div>
+    <p class="line" style="font-size:22px;margin-top:30px">Some guys think they have to get in shape before they hire us. <span class="pink">That's the whole reason we exist.</span><span class="flag">v3 DM docs 2026-11-27: the two audiences (Customer Intelligence Master §1: never mistake one for the other) and the eligibility objection O-22. Concepts from the documents, written in Ali's cadence; no man's DM words (BAN-B25). Ali approves</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What I hear from our guys</div>
+    <p class="line">They have a guy for everything.<br><span class="pink">But no one for the body.</span></p>
+    <p>Our guys have someone for their taxes. They have a guy for their wine. They have a car guy. They have this guy.<span class="flag">Ali verbatim, call 2026-11-20 (her 'wine guy' line, cleaned of nothing)</span> But no one for the body. So they manage it themselves, between flights.</p>
+    <p>And most of them have already tried everything. Keto. Fasting. Carnivore. Orangetheory. Training the same way for 20 years. Whatever the podcast said this month. They aren't lazy. They took themselves as far as they could on their own.<span class="flag">Ali's list, call 2026-11-20</span></p>
+    <p class="mute">Then they hire experts. The best doctor. A trainer. A nutritionist. And nobody talks to each other. The client is left to manage conflicting opinions and carry information between them. It's a game of telephone.<span class="flag">Ali verbatim, call 2026-11-20, profanity removed</span> Without meaning to, they've become the project manager of their own health.<span class="flag">v3 DM docs 2026-11-27: concept from audit A p. 5</span></p>
+    <p class="line" style="margin-top:34px">"I'm fine."<br><span class="pink">The biggest lie in men's health.</span></p>
+    <p>When a guy tells me he's fine, it's kind of like a woman saying, "Nothing's wrong." There's always subtitles.<span class="flag">Ali verbatim, call 2026-11-20</span> Our guys aren't out of shape on paper. Their checkup came back fine. They just know they're not where they used to be, and nobody around them will say it out loud.</p>
+    <p class="mute">Bloodwork gives data. Conversation gives context. When a guy tells me he wants to be optimal, my question is: what does that mean to you? What does it look like? He answers in his own words, and that's the plan we build.<span class="flag">Ali's sales-call question, call 2026-11-20; 'normal isn't optimal' removed in policy scan (BAN-R05); 'Bloodwork gives data. Conversation gives context.' is Ali's published line, the module 20 safe alternative</span></p>
+    <p class="line" style="font-size:22px">We're the COO of your health.<span class="flag">Ali verbatim: 'more of the COO of your health', call 2026-11-20</span></p>
+    <p class="mute">My team runs the training, the food and the recovery. Your doctors run the medicine. Nobody plays telephone. Because for our guys the body is the last asset they actually invest in. That's Silverback.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Why you don't start in December</div>
+    <h2>I'm calling your bluff.</h2>
+    <p>Every year I hear it. Q4 is crazy. The holidays. Thirty Christmas parties. Wait until the new year. Cool. Now you can wait until the new year. You can wait for Q4 to end.<span class="flag">Ali verbatim, call 2026-11-20: 'I'm calling your bluff... now you can wait till the new year. You can wait for Q4 to end.' Party count from her post; confirm the number</span></p>
+    <p>But the decision doesn't wait. That's the same plan you had last January. How'd that go? You decide now, we onboard you in December, and in January you're not starting from zero. You're already running.</p>
+    <p>And look, it's not because you're lazy. It's December. Deadlines, holiday parties, travel, the kids are home. It's a hot mess. So we don't want you dieting in December. You onboard. You get your call with your coach, you do your bloodwork, and your coach learns your life. So January comes, you're not figuring anything out. You're just doing it. Done.<span class="flag">v4 voice pass 2026-11-28: the audit's December logic (A p. 16) rewritten in Ali's words; "we don't want you dieting in December. You onboard" is her call line 11-20. Ali approves</span></p>
+    <p class="line" style="font-size:22px">Apply now. Prepare in December. <span class="pink">Start coaching in January.</span><span class="flag">REQUIRES APPROVAL for paid: dates (BAN-B13)</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Built around a real week</div>
+    <h2>A plan that only works when you're home isn't a plan.</h2>
+    <ul class="list">
+      <li><strong>The hotel gym.</strong><span>Your coach programs for the equipment and the 30 minutes you actually have.</span></li>
+      <li><strong>The delayed flight.</strong><span>When the schedule breaks, your coach adjusts the plan. You don't start over.</span></li>
+      <li><strong>The client dinner.</strong><span>I build your food around the week you live, not the week you wish you had.</span></li>
+    </ul>
+    <p class="mute">Our guys text their coach the night before a flight with the hotel link and ask for a workout.<span class="flag">Policy scan: client text no longer in quotation marks (BAN-R07)</span> That's the job. Travel, dinners and 6 a.m. flights aren't interruptions to the program. They are the program.</p>
+    <p class="line" style="font-size:22px">We adapt to you, <span class="pink">not the other way around.</span><span class="flag">Ali verbatim, call 2026-11-20</span></p>
+    <p class="mute">I'm a realist. Grab a protein shake at the gas station. Whatever gets your protein in. And tell a guy who's about to close a deal over a five-figure bottle of wine that he can't drink it. Good luck with that.<span class="flag">Ali verbatim, call 2026-11-20, profanity removed</span> We plan for the dinner. We don't pretend it isn't happening.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What a week actually looks like</div>
+    <h2>Most online coaching checks in once a week. <span class="pink">Our guys would fire us.</span></h2>
+    <p class="mute">Traditional online coaching sounds like this: "Here's your workout plan. Here's your macros. Have a nice day. We'll check in with you once a week."<span class="flag">Ali verbatim, call 2026-11-20</span> Somewhere along the way the standard got embarrassingly low. Our guys are on planes every week. Their schedule moves. So we move with it.<span class="flag">v4: "the standard got embarrassingly low", Ali's Instagram post C</span></p>
+    <ul class="list">
+      <li><strong>Week one</strong><span>A call with your coach, your bloodwork through licensed providers, and a plan built around your real week: the flights, the dinners, the hours you actually have.<span class="flag">v3: CONFIRM with Ali the week-one order (coach call, bloodwork, plan), from her Anti-Resolution description 11-20. The documents ask us to show onboarding, not list features (C §8)</span></span></li>
+      <li><strong>Every day</strong><span>You message your coach in our app, as often as you need. Schedule changed, meeting ran late, new hotel: you get an answer, not a weekly check-in.<span class="flag">REQUIRES APPROVAL: reply-time standard. Ali: 'daily, multiple times a day'</span></span></li>
+      <li><strong>Every session</strong><span>The weight for every exercise is already written in. No guessing, no sandbagging.<span class="flag">Ali: 'pre-prescribed loading suggestions for every exercise'</span></span></li>
+      <li><strong>Every week</strong><span>A video walkthrough from your coach on your training and your food.<span class="flag">Ali: weekly Loom</span></span></li>
+      <li><strong>When it stalls</strong><span>We don't tell you to try harder. We look at the training, the food, the sleep, the travel and the lab work you share, and we change the plan.<span class="flag">v3 DM docs 2026-11-27: "show the response to stalled results" (C §8). CONFIRM with Ali how her coaches handle a stall</span></span></li>
+      <li><strong>When you want it</strong><span>A Zoom call. Most of our guys skip it because we already talk so often.</span></li>
+      <li><strong>Your labs</strong><span>Bloodwork through licensed providers. They read it and make every medical decision. I make sure your coach builds your training and food around what they told you. I don't play doctor. I'm not one.<span class="flag">REQUIRES APPROVAL: lab partner; Ali says bloodwork cost is included; which plans</span></span></li>
+    </ul>
+    <p class="mute" style="margin-top:18px">You don't have to remember any of it. That's the point.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <div class="eyebrow">The Silverback Intelligence Model</div>
+    <h2>My team looks at the whole picture.</h2>
+    <p class="mute" style="max-width:640px">We aren't selling workouts. Workouts are the easy part. We're paid to solve problems. To run the whole thing. Training, food, recovery, lab work through licensed providers, and your real calendar, run as one plan.<span class="flag">v4: Ali's Instagram post C, verbatim</span></p>
+    <div class="grid g3">
+      <div class="card"><div class="n">01</div><h3>Data</h3><p>Bloodwork, training history, what you've already tried. The real stuff, not the "fine" version.</p></div>
+      <div class="card"><div class="n">02</div><h3>Context</h3><p>Your travel, your calendar, your stress, your family. Real life.</p></div>
+      <div class="card"><div class="n">03</div><h3>One picture</h3><p>My coaches and your licensed clinicians look at the same information. No more telephone. The clinicians make every medical decision.</p></div>
+      <div class="card"><div class="n">04</div><h3>Priority</h3><p>The one thing that actually matters right now. Not twelve.</p></div>
+      <div class="card"><div class="n">05</div><h3>Execution</h3><p>Training, food, recovery and travel built around your week.</p></div>
+      <div class="card"><div class="n">06</div><h3>Adjustment</h3><p>Your week changes, the plan changes. That's it.</p></div>
+    </div>
+    <p class="line center" style="font-size:22px;margin-top:30px">Bloodwork gives data. <span class="pink">Conversation gives context.</span></p>
+    <p class="center mute" style="max-width:600px;margin:0 auto">My coaches and your licensed clinicians work from the same information. Everything is integrated.<span class="flag">Policy scan 2026-11-20: Ali's 'our medical team' line rewritten (BAN-B08). Restore only if Josh confirms clinicians on staff and counsel OKs it</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Who's on the other end of the app</div>
+    <h2>A team that shows up every day.</h2>
+    <p>Day to day, you work with one of my coaches. They coach to my standard, and I'm in the loop. I read every application, I take the strategy calls, and I make sure your coach builds around what your provider told you.<span class="flag">Ali 11-20: applications, calls, "I handle most of the blood work stuff"; three coaches. v3 DM docs 2026-11-27: transfer trust to the team's standards without promising Ali's personal time (C §8; A p. 19)</span></p>
+    <p class="mute">I hear it all the time: my last coach disappeared. I genuinely don't understand it. You pay someone to help you through real life, and the second real life happens, they're nowhere to be found. Not here. That's our role.<span class="flag">v4: Ali's Instagram post C, cleaned of profanity</span></p>
+    <div class="slot"><h3>[CONFIRM]</h3><p>Coach names, credentials and photos, with each coach's permission (BAN-B12 until confirmed). Josh and Ali.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How I work</div>
+    <h2>I tell you the truth.</h2>
+    <p>I grew up in Greenwich around hedge fund money. I was the kid with the single mom and no trust fund. Then in my 20s I ended up training those men, and I learned fast. Everyone around them says "Yes sir." "Great idea." "Absolutely."</p>
+    <p>I don't. Our guys were being yessed to death. Nobody was talking to them transparently and like a human. You're not paying me to agree with you. You're paying for someone who'll tell you the truth.<span class="flag">v3: 'won't flinch' is a written brand line she never says (voice-dna v4)</span></p>
+    <p>Here's what that sounds like:</p>
+    <ul class="list">
+      <li><strong>"No. You are not doing a three-day water fast because you had a big weekend. Knock it off."</strong><span>And our guys love it. Everyone they've hired tells them yes. They get yes'd to death.<span class="flag">Ali, call 2026-11-20: 'They get yes to death'</span></span></li>
+      <li><strong>"You don't fix a weakness by grinding harder at it."</strong><span>Get honest about what you're great at, and let my team handle the rest.</span></li>
+      <li><strong>"All smart people, all pulling different levers, and nobody owns the whole plan."</strong><span>Collecting experts isn't the same as having a system. Somebody has to connect them. That's us.<span class="flag">Her Instagram caption A, cleaned</span></span></li>
+    </ul>
+    <p class="mute">Successful men don't need another person impressed by them. They need someone who understands them well enough to call them on it. I don't sell motivation. I sell a system, and a real team to run it with you.<span class="flag">v4: Ali's Instagram post D ("call bull", cleaned) + her Voyage interview line</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How the Anti-Resolution works</div>
+    <h2>Enjoy December. I'll have January ready.</h2>
+    <p class="mute" style="margin:0 0 6px">December is for getting ready. It isn't a free month of coaching.</p>
+    <div class="steps">
+      <div class="step"><b>December</b><div><strong>Onboard.</strong> Your call with your coach and your bloodwork, so you hit the ground running.<span class="flag">Ali, call 2026-11-20; REQUIRES APPROVAL for paid: dates</span></div></div>
+      <div class="step"><b>January</b><div><strong>Start.</strong> Coaching begins. Your coach is in the app with you every day.<span class="flag">REQUIRES APPROVAL: start date (old video said January 4)</span></div></div>
+      <div class="step"><b>Six months</b><div><strong>Make it stick.</strong> Not a thirty-day push. Six months of actually doing it.<span class="flag">REQUIRES APPROVAL for paid: term. Ali: 'a six-month offering of our concierge program'</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What I handle before January<span class="flag">REQUIRES APPROVAL: each item, what is billed separately</span></div>
+    <h2>You've done enough figuring it out. Let me handle this one.</h2>
+    <ul class="list">
+      <li><strong>Your call with your coach</strong><span>In December, so the plan is built before January.</span></li>
+      <li><strong>Baseline lab work</strong><span>Ordered and reviewed by an independent licensed provider. My team uses the results you choose to share to plan your training and food.</span></li>
+      <li><strong>Your plan</strong><span>Training, food, recovery and travel, built by my team and me around your real week.</span></li>
+    </ul>
+    <div class="slot"><h3>REQUIRES APPROVAL before any of these appear</h3><p>Removed: "Life Optimization call with Father Michael" (BAN-B12 until his role is confirmed, question 10). Held: "Your 2027 Performance Blueprint" (what is it, question 10). Held: the first-five bonuses the live /launchapply page shows (no countdown, no "spots left": property rule 7; capacity must be real). Held: 0% financing (Ali says it exists; provider, APR and terms needed).</p></div>
+    <div style="margin-top:26px"><a class="btn" href="#apply" data-apply>Apply for January</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">It's okay to want it</div>
+    <p class="line">Our guys want good bloodwork <span class="pink">and to look sharp. They're allowed to say it.</span></p>
+    <p>Guys always justify it. They don't have to look like a bodybuilder, but they wouldn't mind being a little leaner. Why do they feel they have to justify it? They're allowed to want to be strong. To feel confident walking into the room. Our guys aren't chasing 25. They just want to walk into the room like they own it.<span class="flag">v3 DM docs 2026-11-27: "men want more than longevity" (A p. 18) and "Things Men Are Allowed to Want". The justify lines are Ali's (call 11-20, condensed as in VSL v5)</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Meet Ali</div>
+    <h2>I'm Ali Gilbert.</h2>
+    <p>I founded Silverback Coaching. I have a B.S. in Exercise Science from Springfield College, I'm CSCS and TPI Level 3 certified, and in 2017 I was named to Golf Digest's "50 Best Golf-Fitness Professionals in America." I've coached for more than 20 years.<span class="flag">Credential receipts pending (C-01a verified at source; CSCS, TPI 3, degree self-reported)</span></p>
+    <p>I didn't start in men's health.<span class="flag">Policy scan: 'Queen of Men's Health' held until Ali OKs it (question 15) and it reads as a nickname, not a credential (BAN-B19)</span> I was the golf girl in Greenwich, Connecticut. My golf clients always started with the swing and ended with the same question: "How do I feel better?" Silverback is what I built for the part nobody had taught them to manage.</p>
+    <p class="mute">I coach and coordinate. I don't diagnose or prescribe. Licensed clinicians make every medical decision.</p>
+    <div class="slot"><h3>[PROOF NEEDED]</h3><p>One consented client story, process not outcome numbers (what changed in his week, what we changed for him), with DISC-03 beside it. No site testimonials (property rule 11). No prospect quotes from the sales-call profile (BAN-B20).</p></div>
+  </div>
+</section>
+
+
+
+<section>
+  <div class="wide">
+    <div class="two">
+      <div class="fit"><h3 class="pink">This is for you if</h3><p style="margin:0">You've built something real, you can invest in the right team, you want one integrated plan, and you're ready to hand it over and stop thinking about it. You don't have to be in shape. You do have to be honest.</p></div>
+      <div class="fit"><h3>It isn't for you if</h3><p style="margin:0" class="mute">You want a magic fix, a guaranteed medical outcome, or a plan that only works when your life stops. Or you're shopping for a cheap online program.<span class="flag">Red team 11-28: the "$300 a month" qualifier removed (read as a price anchor far below the real tiers)</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">A few things worth knowing</div>
+    <h2 style="margin-bottom:10px">Questions</h2>
+    
+    
+    
+    <details><summary>How is this different from a longevity clinic, a trainer or an app?</summary><p>A longevity clinic gives you a mountain of data and a follow-up. A trainer gets you for an hour, in one city. A coaching app writes your weights in, and if that's the whole problem, get one. Keep any of them. None of them are in your phone on a Wednesday in a Denver hotel, turning the labs, the client dinner and the red-eye into what you actually do this week. That's us.<span class="flag">Red team 11-28 (comparison buyer): category FAQ, no competitor named, no outcome claimed. Ali keeps, rewords or cuts</span></p></details>
+    <details><summary>How is this different from online coaching?</summary><p>Online coaching gives you a plan and checks in once a week. We're in your pocket every day, the weight for every lift is written in, your coach sends a weekly walkthrough, and your bloodwork goes into your training and food. We run the whole thing with you, so you don't have to manage it.</p></details>
+    <details><summary>I know what to do.</summary><p>I hear it all the time: I know what to do. Fair enough. Knowing it and running it are different jobs. If what worked before isn't working now, maybe it's time to put the ego aside and let my team run it.</p></details>
+    <details><summary>Do I have to be in shape first?</summary><p>No. That's the whole reason we exist. Our guys come in busy, traveling, a little banged up, all of it. We start where you are and build from there. There's no fitness test to apply.<span class="flag">NEW 2026-11-27 (DM intelligence: eligibility objection O-22). Ali approves the wording</span></p></details>
+    <details><summary>I already train and eat well.</summary><p>Then you're exactly who we're built for. A lot of our guys are already doing the work, and it's not showing up the way it should. More discipline usually isn't the answer. Someone looking at the whole picture is: training, food, recovery, travel and the lab work you share, with your licensed clinicians making every medical decision.<span class="flag">NEW 2026-11-27 (DM intelligence: return on effort). Ali approves the wording</span></p></details>
+    <details><summary>I've had a coach who disappeared.</summary><p>Honestly, that one bothers me most. A lot of guys come to us after that. Here's how it runs: daily messaging in the app, the weight for every lift written in, and a weekly video walkthrough from your coach. If your week changes, the plan changes that week.<span class="flag">NEW 2026-11-27 (DM intelligence: coach skepticism). Delivery facts per Ali, call 2026-11-20</span></p></details>
+    <details><summary>I already have a doctor I trust, or I'm on a prescription.</summary><p>Keep your doctor and your prescription. My team and I never start, change or stop medication. With your permission, we build training, food and recovery around the results you share and keep your doctor in the loop. </p></details>
+    <details><summary>My wife will ask what this is.</summary><p>Good. She should. If she weighs in on decisions like this, bring her on the call. Honestly, she'll probably read the details more carefully than you will.<span class="flag">2026-11-29: one-page overview sentence cut (not approved). Whether this FAQ stays at all waits on Phil (spouse ruling)</span></p></details>
+    <details><summary>I already have a trainer and a doctor.</summary><p>Keep what works. I don't replace good experts. My team coordinates with yours where we can, so everyone's looking at the same picture.</p></details>
+    <details><summary>I travel constantly.</summary><p>Good. So do our guys. Travel goes into the plan from day one. It's an input, not an excuse.</p></details>
+    <details><summary>I've got an injury, or a surgery coming up.</summary><p>Then your doctor's clearance comes first, and we work inside it. We coach and coordinate; your licensed clinicians make every medical call. If now isn't the time, tell us in the application and we'll figure out when.<span class="flag">v3 DM docs 2026-11-27: injury/surgery was the #2 DM objection (B p. 11). Response principle from C §6</span></p></details>
+    <details><summary>Can you coach me where I live?</summary><p>Coaching runs through our app, video and lab work with licensed providers, so most of it travels with you.<span class="revonly"> [Where we coach: ____ ]</span><span class="flag">REQUIRES APPROVAL (Josh): which countries and states. Location was the #3 DM objection (B p. 11). Lab access can depend on location</span></p></details>
+    <details><summary>Now isn't a good time.</summary><p>It never is. If there's a real conflict, like a move or planned time off, tell me in the application and we'll pick the date. If it's a crazy quarter? Name a quarter that wasn't. Apply anyway and tell me what's going on. If it's not the right time, we'll say so and pick a date that is.<span class="flag">v3 DM docs 2026-11-27: "not-yet buyer: respect real constraints, nurture, don't pressure" (C §4, §6)</span></p></details>
+    <details><summary>Is it you coaching me, or someone junior?</summary><p>Day to day, one of my coaches. Real names, real credentials, and you'll know exactly who before you commit. I hired them, I train them, and if your coach drops the ball, you'll hear from me. Some guys want me directly. That's a separate program, and I'll tell you on the call if it makes sense.<span class="flag">REQUIRES APPROVAL: mentioning the Ali-direct tier. CONFIRM with Ali + Josh before launch: coaches are named with credentials before he commits; Ali hired and trains them; she steps in when a coach drops the ball (red team 11-28: the old answer read as bait-and-switch to 4 of 7 cold reviewers)</span></p></details>
+    <details><summary>Is this medical care?</summary><p>No. I coach and coordinate. Licensed clinicians make all medical decisions and provide any clinical services. </p></details>
+    
+    <details><summary>Why sign now if coaching starts in January?</summary><p>Because December is when we get you ready: your call with your coach and your bloodwork. Deciding now means January is day one of coaching, not day one of paperwork.<span class="flag">REQUIRES APPROVAL for paid: dates</span></p></details>
+    <details class="revonly"><summary>Is financing available?</summary><p>Yes. I walk you through the options on the call.<span class="flag">REVIEW ONLY: Ali says 0% financing exists; provider, APR, fees and terms needed before this shows (CF-17)</span></p></details>
+    <details><summary>What does it cost?</summary><p>It's a premium, application-only coaching engagement. On your strategy call I lay out every option and every cost before you decide anything. No surprise invoices. I hate those too. Applying commits you to nothing.<span class="revonly"> Coaching with my team starts at ____.</span><span class="flag">REQUIRES APPROVAL (Josh): a starting-investment line. The owners' DM audit found price questions going unanswered and threads where price came up booking more often (B p. 9; a correlation). Shows only with Josh's OK (property rule 6)</span></p></details>
+    <details><summary>What happens after I apply?</summary><p>I read every application before we talk, so you're not repeating yourself. If your answers fit, you pick a time with me right away. If they don't, I'll tell you straight.<span class="flag">Ali takes the calls (Ali 11-20, Phil confirmed 11-20); she researches strong leads before the call</span></p></details>
+    
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Enjoy December.<br><span class="pink">I'll have January ready.</span></h2>
+    <div style="margin-top:26px"><a class="btn" href="#apply" data-apply>Apply for January</a></div>
+    <div class="micro">A few minutes. I won't ask for medical files.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wide">
+    <p>Silverback Coaching provides coaching and coordination. It is not a medical practice and does not diagnose, treat or prescribe. Lab orders, prescriptions and all medical decisions are made only by independent licensed clinicians. Individual results vary and are not guaranteed.</p>
+    <p><a href="https://ali-gilbert.com/terms-of-service">Agreement &amp; terms</a><a href="https://ali-gilbert.com/privacy-policy">Privacy</a> &copy; CWAG Ventures LLC DBA Silverback Coaching</p>
+  </div>
+</footer>
+
+<button class="tog" id="tog" type="button">Show approval flags</button>
+<div class="stick"><a class="btn block" href="#apply" data-apply>Apply for January</a></div>
+
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="panel">
+    <button class="x" type="button" id="close" aria-label="Close">&times;</button>
+    <div id="form">
+      <div class="eyebrow"></div>
+      <h2 id="mt" style="margin-top:8px">Apply for January.</h2>
+      <p class="mute" style="font-size:15px">A few minutes. My team and I use this to see if Silverback is the right fit and to make your strategy call useful. Please don't include medical diagnoses or lab files here.</p>
+      <form id="f">
+        <label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name">
+        <label for="f-mobile">Mobile</label><input id="f-mobile" name="mobile" required type="tel" inputmode="tel" autocomplete="tel">
+        <label for="f-email">Email</label><input id="f-email" name="email" required type="email" autocomplete="email">
+        <label for="f-role">What do you do? (role, company, rough size)</label><input id="f-role" name="role" required autocomplete="organization-title">
+        <label for="f-why">What made you apply now, and what are you looking for?</label><textarea id="f-why" name="why" required placeholder="A sentence or two is plenty. No medical details, please."></textarea>
+        <label for="f-goal">What matters most to you right now?</label>
+        <select id="f-goal" name="goal"><option>Strength and body composition</option><option>Performance and recovery</option><option>Golf performance</option><option>Longevity and clarity</option><option>Something else</option></select>
+        <label for="f-tried">What have you already tried? (optional)</label><input id="f-tried" name="tried" placeholder="Programs, coaches, diets, apps">
+        <label for="f-who">Who else weighs in on a decision like this?</label>
+        <select id="f-who" name="who"><option value="">Choose one</option><option>Just me</option><option>My spouse or partner</option><option>A business partner or advisor</option></select>
+        <label for="f-inc">Roughly, what's your household income, including business income?</label>
+        <p class="micro" style="margin:0 0 6px">Only used to make sure a call is worth your time. <a href="https://ali-gilbert.com/privacy-policy" style="color:inherit">Privacy</a></p>
+        <select id="f-inc" name="income" required><option value="">Choose one</option><option value="u150">Under $150K</option><option value="150-250">$150K to $249K</option><option value="250-500">$250K to $499K</option><option value="500-1m">$500K to $999K</option><option value="1m+">$1M or more</option><option value="na">Prefer not to say</option></select>
+        <fieldset><legend>Silverback is premium, team-based coaching. If it's the right fit, are you ready to invest in it?</legend>
+        <div class="chk"><input type="radio" name="inv" id="r1" value="yes" required><label for="r1" style="font-weight:400;margin:0">Yes, if it's the right fit</label></div>
+        <div class="chk"><input type="radio" name="inv" id="r2" value="cost"><label for="r2" style="font-weight:400;margin:0">I'd want to understand the cost first</label></div>
+        <div class="chk"><input type="radio" name="inv" id="r3" value="free"><label for="r3" style="font-weight:400;margin:0">I'm looking for something low-cost or free</label></div></fieldset>
+        <p class="micro revonly">Review only (survey v3, 2026-11-29): "Under $150K", or "low-cost or free" with $150K to $249K, = not qualified, sent to the not-a-fit page instead of the calendar. Cutoff for Josh and Ali to confirm. See ../../2026-11-29 - Survey Qualifying and Not-a-Fit Page/SURVEY-v3.md</p>
+        <div class="chk"><input type="checkbox" id="c1" name="email_ok" required><label for="c1" style="font-weight:400;margin:0">I agree to be contacted by email about my application.</label></div>
+        <div class="chk" style="align-items:flex-start"><input type="checkbox" id="c2" name="sms_ok" style="margin-top:4px"><label for="c2" style="font-weight:400;margin:0">I agree to receive recurring text messages from Silverback Coaching (CWAG Ventures LLC) about my application and call. Consent is not a condition of purchase. Message frequency varies. Msg and data rates may apply. Reply STOP to cancel, HELP for help. See <a href="https://ali-gilbert.com/privacy-policy" style="color:inherit">Privacy</a> and <a href="https://ali-gilbert.com/terms-of-service" style="color:inherit">Terms</a>.</label></div>
+        <div style="margin-top:20px"><button class="btn block" type="submit">Submit application</button></div>
+        <div class="micro"></div>
+      </form>
+    </div>
+    <div class="done" id="dq">
+      <h2>Thank you for applying. Based on your answers, we're not the right fit right now.</h2>
+      <p style="margin-top:14px">I'd rather tell you straight today than book a call that wastes your time. It isn't a judgment on you. It's about fit, and fit changes. If your situation does, apply again. Think you picked the wrong answer by mistake? Reply to the email we just sent you.</p>
+      <p>In the meantime, I post free on Instagram: <a href="https://www.instagram.com/thealigilbert/" rel="noopener">@thealigilbert</a>.</p>
+      <p class="micro revonly">Review only: prototype stand-in. In production the form sends him to the not-a-fit page (2026-11-29 folder) and he never sees the calendar.</p>
+    </div>
+    <div class="done" id="done">
+      <div class="eyebrow"></div>
+      <h2 style="margin:8px 0 12px">You're in. Now let's make the call count.</h2>
+      <p>Your strategy call with me is booked. To get the most out of it:</p>
+      <ol class="mute" style="padding-left:20px">
+        <li>Add it to your calendar and keep the link handy.</li>
+        <li>Think about your week. Where does your plan usually break: travel, late nights, dinners, work?</li>
+        <li>Tell me who's on your team today. Trainer, doctor, clinic. I want the whole picture.</li>
+        <li>If anyone else weighs in on decisions like this, bring them on the call, or tell us before it.</li>
+        <li>Come as you are. No homework.</li>
+      </ol>
+      <p class="mute">On the call I'll ask about your week and what you want, then lay out the right Silverback option, what it includes and exactly what it costs. If it isn't a fit, I'll tell you straight.</p>
+      
+    </div>
+  </div>
+</div>
+
+<script>
+var m=document.getElementById('modal'),lastTrigger=null;
+function focusables(){return [].slice.call(m.querySelectorAll('button,input,select,textarea,a[href]')).filter(function(e){return e.offsetParent!==null&&!e.disabled})}
+function openM(e){if(e)e.preventDefault();lastTrigger=document.activeElement;m.classList.add('on');document.body.classList.add('lock');document.getElementById('form').style.display='';document.getElementById('done').style.display='none';document.getElementById('dq').style.display='none';var f=focusables();(document.getElementById('f-name')||f[0]).focus();}
+function closeM(){m.classList.remove('on');document.body.classList.remove('lock');if(lastTrigger)lastTrigger.focus();}
+document.querySelectorAll('[data-apply]').forEach(function(a){a.addEventListener('click',openM)});
+document.getElementById('close').addEventListener('click',closeM);
+document.addEventListener('keydown',function(e){if(!m.classList.contains('on'))return;if(e.key==='Escape'){closeM();return}if(e.key==='Tab'){var f=focusables();if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var inc=document.getElementById('f-inc').value,inv=(document.querySelector('input[name=inv]:checked')||{}).value,dq=(inc==='u150'||(inv==='free'&&(inc==='150-250')));document.getElementById('form').style.display='none';document.getElementById(dq?'dq':'done').style.display='block';m.scrollTop=0;});
+var t=document.getElementById('tog');
+t.addEventListener('click',function(){var on=document.body.classList.toggle('review');t.textContent=on?'Hide approval flags':'Show approval flags';});
+</script>
+</body>
+</html>

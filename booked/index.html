@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're booked | Silverback Coaching</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#fff;--mute:#b9b9b9;--line:#262626;--card:#0d0d0d;--pink:#FF00EA;--flag:#ffe14d}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;z-index:99;font-weight:700}
+.skip:focus{left:8px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.wide{max-width:1040px;margin:0 auto;padding:0 16px}
+.eyebrow{color:var(--pink);font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+h1,h2,h3{font-weight:900;text-transform:uppercase;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,7vw,56px)}
+h2{font-size:clamp(24px,5vw,38px)}
+h3{font-size:18px;letter-spacing:.02em}
+.pink{color:var(--pink)}
+.mute{color:var(--mute)}
+header{padding:20px 0 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+.mark{width:34px;height:34px;border:2px solid var(--pink);border-radius:8px;display:grid;place-items:center;color:var(--pink);font-weight:900;font-size:13px;letter-spacing:0}
+.hero{padding:40px 0 24px;text-align:center}
+.hero h1{margin:14px 0 14px}
+.hero p.sub{font-size:19px;margin:0 auto;max-width:540px}
+.rule{width:56px;height:3px;background:var(--pink);margin:16px auto}
+.video{position:relative;margin:24px auto 0;aspect-ratio:16/9;background:linear-gradient(135deg,#120012,#000 55%,#1a0018);border:1px solid #3a003a;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.video .play{width:76px;height:76px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.video .play:after{content:"";border-left:22px solid #000;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.video .cap{position:absolute;left:0;right:0;bottom:12px;font-size:12px;color:var(--mute);text-align:center;padding:0 12px}
+.btn{display:inline-block;background:var(--pink);color:#000;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:16px;padding:16px 28px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #555}
+.micro{font-size:13px;color:var(--mute);margin-top:10px}
+section{padding:52px 0;border-top:1px solid var(--line)}
+section h2{margin-bottom:18px}
+section p{margin:0 0 14px}
+.grid{display:grid;gap:12px;margin-top:22px}
+@media(min-width:720px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card .n{color:var(--pink);font-weight:900;font-size:13px;letter-spacing:.14em}
+.card h3{margin:6px 0 6px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.facts{display:grid;gap:0;margin:26px auto 0;max-width:620px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media(min-width:600px){.facts{grid-auto-flow:column;grid-auto-columns:1fr}}
+.facts div{padding:14px 16px;border-top:1px solid var(--line);text-align:center}
+@media(min-width:600px){.facts div{border-top:0;border-left:1px solid var(--line)}.facts div:first-child{border-left:0}}
+.facts div:first-child{border-top:0}
+.facts b{display:block;color:var(--pink);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
+.facts span{font-weight:700;font-size:15px}
+.line{font-size:clamp(21px,4.2vw,28px);font-weight:800;line-height:1.22;margin:22px 0}
+.list{list-style:none;padding:0;margin:18px 0 0}
+.list li{padding:14px 0 14px 34px;border-top:1px solid var(--line);position:relative}
+.list li:before{content:"";position:absolute;left:4px;top:21px;width:12px;height:12px;background:var(--pink);border-radius:2px}
+.list li strong{display:block}
+.list li span{color:var(--mute);font-size:15px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;list-style:none;padding:16px 0;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--pink);font-weight:900}
+details[open] summary:after{content:"-"}
+details p{margin:0;padding:0 0 16px;color:var(--mute)}
+.sig{margin-top:26px;font-weight:700}
+.sig span{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.final{text-align:center;padding:60px 0}
+footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+footer p{margin:0 0 10px}
+footer a{margin-right:14px}
+/* review layer: strip .flag, .slot, .revonly and the toggle from any production build */
+.flag{display:none;background:var(--flag);color:#111;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle;text-transform:none;letter-spacing:0;font-style:normal;line-height:1.4}
+body.review .flag{display:inline-block}
+.slot,.revonly{display:none}
+body.review .revonly{display:block}
+body.review .slot{display:block;border:2px dashed var(--flag);border-radius:12px;padding:18px;margin-top:22px;background:#171400}
+.slot h3{color:var(--flag);margin-bottom:8px}
+.slot p{color:#eee;font-size:15px}
+.tog{position:fixed;left:12px;bottom:12px;z-index:30;background:#222;color:#fff;border:1px solid #555;border-radius:999px;padding:9px 14px;font:600 12px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wide"><div class="brand"><span class="mark">SB</span>Silverback Coaching</div></div></header>
+
+<main id="main">
+
+<section class="hero" style="border:0">
+  <div class="wrap">
+    <div class="eyebrow">You're booked</div>
+    <h1>You're on my calendar. <span class="pink">Watch this before we talk.</span></h1>
+    <div class="rule"></div>
+    <p class="sub">Thank you for applying. I read every application before the call, so you won't be repeating yourself. Here's what happens next, in under a minute and a half.<span class="flag">Qualified applicants go straight from the survey to the calendar (Phil, 2026-11-29); this page is that calendar's redirect. "I read every application": cleared, Ali 11-20 (F20). Call length 60 minutes: Phil, 2026-11-29. No response time (BAN-B18)</span></p>
+    <div class="video" role="img" aria-label="Video placeholder: a short welcome from Ali Gilbert">
+      <div class="play"></div>
+      <div class="cap">A short welcome from Ali, about 80 seconds. Captions on.</div>
+    </div>
+    <div class="facts" aria-label="Your call">
+      <div><b>When</b><span id="when">In your confirmation email</span></div>
+      <div><b>Where</b><span>Zoom, with me</span></div>
+      <div><b>Length</b><span>60 minutes</span></div>
+    </div>
+    <p class="micro revonly">Review only: if the calendar redirect passes ?day=&amp;date=&amp;time=&amp;tz= (set it up when we duplicate the calendar), the "When" box shows his booked time; otherwise it says "In your confirmation email". Call length 60 minutes: Phil, 2026-11-29.</p>
+    <div class="slot">
+      <h3>[PRODUCTION] Until Ali's video is uploaded</h3>
+      <p>Do not ship a play button that doesn't play. Remove the video block and change the headline to "You're on my calendar. Here's what happens next." and the sub line's last sentence to nothing (red team 11-29, P0).</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Three quick things</div>
+    <h2>Before you close this tab</h2>
+    <div class="grid g3">
+      <div class="card"><div class="n">01</div><h3>Find the email</h3><p>Your Zoom link and an "add to calendar" button are in an email from ali@ali-gilbert.com. If it went to promotions or spam, drag it to your inbox so the link is easy to find on the day.</p></div>
+      <div class="card"><div class="n">02</div><h3>Put it in your calendar</h3><p>Use the button in the email, or forward the invite to whoever runs your calendar. If an assistant books your week, tell them this one stays.</p></div>
+      <div class="card"><div class="n">03</div><h3>Reply CONFIRM</h3><p>When my text comes in, reply CONFIRM so I know you're set, and save the number. If you didn't opt in to texts, the email has everything.</p></div>
+    </div>
+    <p class="micro">Rather I only reach you by email? Reply "email only" to my email and I'll skip the texts and calls.<span class="flag">Matches call sequences v3, Part B touches 1 to 3 and the email-only option. Sender address assumed (Josh 2). "Save the number": touch 4 is Ali's "This is my number" text</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What the call is</div>
+    <h2>We talk about your week as it really is.</h2>
+    <p>Where it usually breaks, what you actually want, and what's already on your team. I'll have read your application, so we start from there.</p>
+    <p>Then I tell you straight whether we can help, and how. If we can, I lay out the options and exactly what they cost before you decide anything. If it isn't a fit, I'll tell you that too.<span class="flag">Same promise as booking email 2 and the v3 page FAQs ("every option and every cost", "point you somewhere better")</span></p>
+    <p>It's me on the other end, not a sales rep. And I don't try to convince anybody. If I have to convince someone to work with us, I don't want to work with them anyway.<span class="flag">Ali verbatim, apA77 44:47 (checked in the transcript 11-29). Demoted from a pull quote: red team read it large as a scripted takeaway close</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How to get the most out of it</div>
+    <h2>No homework. A few things worth thinking about.</h2>
+    <ul class="list">
+      <li><strong>What would optimal look like for you?</strong><span>Not the "fine" version. In your own words. That's the plan we build.</span></li>
+      <li><strong>Where does your week usually break?</strong><span>The plan gets built around it, not in spite of it.</span></li>
+      <li><strong>Who's on your team today?</strong><span>Trainer, doctor, clinic, app. Keep what works. I want the whole picture.</span></li>
+      <li><strong>Find a spot where nobody needs you for a bit.</strong><span>The office, the car, a hotel room. Camera on if you can.</span></li>
+    </ul>
+    <p style="margin-top:20px">No labs or medical records needed for this call, and no fitness test.<span class="flag">Reverses the live /thank-you page, which asks him to pull his labs. [ALI: confirm]</span></p>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">If the week changes</div>
+    <h2>Move it. Don't miss it.</h2>
+    <p>Things come up. Flights move. If the time stops working, use the reschedule link in any of my emails or texts, or just reply and tell me. I'd rather see you a day later than not at all.</p>
+    
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Before the call</div>
+    <h2>Questions</h2>
+    <details><summary>Who will I be talking to?</summary><p>Me. I take the strategy calls myself. If we work together, day to day you'll work with one of my coaches, and you'll know who before you commit.<span class="flag">Ali 11-20 (F20); "know who before you commit" is the v3 page promise, [ALI + JOSH: confirm] (APPROVALS Ali 6)</span></p></details>
+    <details><summary>Is this a sales call?</summary><p>Partly, and I'd rather say so. Most of it is me listening. If it's a fit, I'll tell you what it costs and what you get. If it isn't, I'll say so. Booking commits you to nothing.</p></details>
+    <details><summary>What does it cost?</summary><p>I lay out every option and exactly what it costs on the call, before you decide anything. No surprise invoices.<span class="flag">No price on this page: Phil, 2026-11-29. Cost is covered on the call only</span></p></details>
+    <details><summary>I'm on a prescription, or I already have a doctor I trust.</summary><p>We don't start, change or stop medication. That stays between you and your doctor. We coach and coordinate; licensed clinicians make every medical decision.</p></details>
+    <details><summary>Do I need to be in shape for the call?</summary><p>No. There's no fitness test, and nothing to prepare.</p></details>
+    <details><summary>Something changed in my application. Should I tell you?</summary><p>Yes. Reply to my email with anything you want me to know before we talk. Please don't send medical files or lab results. Keep those for your licensed provider.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>See you on Zoom.</h2>
+    <p class="mute" style="margin-top:14px">Your link is in your email.</p>
+    <div class="sig">Ali Gilbert, CSCS<span>Named to Golf Digest's 50 Best Golf-Fitness Professionals (2017)</span><span>Silverback Coaching</span></div>
+    <p class="micro revonly" style="margin-top:16px">Review only: the credential line is the verified 2017 listing (property rule 3: not "twice", not current).</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Silverback Coaching provides coaching and coordination. It is not a medical practice and does not diagnose, treat or prescribe. Lab orders, prescriptions and all medical decisions are made only by independent licensed clinicians.</p>
+    <p>This content is general education, not medical advice. Talk with your own physician before changing your training, nutrition, supplements or medication. Individual results vary and are not guaranteed.</p>
+    <p><a href="https://ali-gilbert.com/terms-of-service">Terms</a><a href="https://ali-gilbert.com/privacy-policy">Privacy</a>&copy; CWAG Ventures LLC DBA Silverback Coaching</p>
+  </div>
+</footer>
+
+<button class="tog" id="tog" type="button">Show approval flags</button>
+<script>
+(function(){var q=new URLSearchParams(location.search),d=q.get('day'),dt=q.get('date'),tm=q.get('time'),tz=q.get('tz');if(d&&tm){document.getElementById('when').textContent=d+(dt?', '+dt:'')+' at '+tm+(tz?' '+tz:'');}})();
+var t=document.getElementById('tog');
+t.addEventListener('click',function(){var on=document.body.classList.toggle('review');t.textContent=on?'Hide approval flags':'Show approval flags';});
+</script>
+</body>
+</html>
