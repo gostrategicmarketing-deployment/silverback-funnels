@@ -102,6 +102,10 @@ textarea{min-height:76px}
 .chk{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute);margin-top:6px;min-height:44px}
 .chk input{width:22px;height:22px;flex:none;margin:0}
 .done{display:none}
+/* application inline, not a pop-up (2026-12-13, as production 2026-12-06) */
+.apply{padding:56px 0 72px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.apply .panel{scroll-margin-top:12px}
+@media(max-width:719px){.apply{padding-bottom:96px}}
 /* survey steps */
 .qhead{margin:6px 0 4px}
 .qcount{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
@@ -340,22 +344,9 @@ textarea{min-height:76px}
     <div class="micro">A few questions first, then you pick a time with me. I won't ask for medical files.</div>
   </div>
 </section>
-</main>
-
-<footer>
-  <div class="wide">
-    <p>Silverback Coaching provides coaching and coordination. It is not a medical practice and does not diagnose, treat or prescribe. Lab orders, prescriptions and all medical decisions are made only by independent licensed clinicians. Individual results vary and are not guaranteed.</p>
-    <p><a href="https://ali-gilbert.com/terms-of-service">Agreement &amp; terms</a><a href="https://ali-gilbert.com/privacy-policy">Privacy</a> &copy; CWAG Ventures LLC DBA Silverback Coaching</p>
-  </div>
-</footer>
-
-<button class="tog" id="tog" type="button">Show approval flags</button>
-<div class="stick"><a class="btn block" href="#apply" data-apply>Book a call</a></div>
-
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<section class="apply" id="apply" aria-labelledby="mt">
+  <div class="wrap">
   <div class="panel">
-    <button class="x" type="button" id="close" aria-label="Close">&times;</button>
     <div id="form">
       <div class="eyebrow"></div>
       <h2 id="mt" style="margin-top:8px">Book a call</h2>
@@ -421,23 +412,34 @@ textarea{min-height:76px}
     </div>
   </div>
 </div>
+</section>
+</main>
+
+<footer>
+  <div class="wide">
+    <p>Silverback Coaching provides coaching and coordination. It is not a medical practice and does not diagnose, treat or prescribe. Lab orders, prescriptions and all medical decisions are made only by independent licensed clinicians. Individual results vary and are not guaranteed.</p>
+    <p><a href="https://ali-gilbert.com/terms-of-service">Agreement &amp; terms</a><a href="https://ali-gilbert.com/privacy-policy">Privacy</a> &copy; CWAG Ventures LLC DBA Silverback Coaching</p>
+  </div>
+</footer>
+
+<button class="tog" id="tog" type="button">Show approval flags</button>
+<div class="stick"><a class="btn block" href="#apply" data-apply>Book a call</a></div>
+
 
 <script>
-var m=document.getElementById('modal'),lastTrigger=null;
-function focusables(){return [].slice.call(m.querySelectorAll('button,input,select,textarea,a[href]')).filter(function(e){return e.offsetParent!==null&&!e.disabled})}
-function openM(e){if(e)e.preventDefault();lastTrigger=document.activeElement;m.classList.add('on');document.body.classList.add('lock');document.getElementById('form').style.display='';document.getElementById('done').style.display='none';document.getElementById('dq').style.display='none';var w=sent;if(w){sent=false;document.getElementById('f').reset();}show(w?0:cur);}
-function closeM(){m.classList.remove('on');document.body.classList.remove('lock');if(lastTrigger)lastTrigger.focus();}
-document.querySelectorAll('[data-apply]').forEach(function(a){a.addEventListener('click',openM)});
-document.getElementById('close').addEventListener('click',closeM);
-document.addEventListener('keydown',function(e){if(!m.classList.contains('on'))return;if(e.key==='Escape'){closeM();return}if(e.key==='Tab'){var f=focusables();if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+var ap=document.getElementById('apply'),pn=ap.querySelector('.panel');
 var fm=document.getElementById('f'),steps=[].slice.call(fm.querySelectorAll('.qstep')),N=steps.length,cur=0,sent=false,qb=document.getElementById('qback'),qn=document.getElementById('qnext'),qs=document.getElementById('qsub');
-function show(i){cur=i;steps.forEach(function(s,k){s.classList.toggle('on',k===i)});document.getElementById('qbar').style.width=((i+1)/N*100)+'%';document.getElementById('qcount').textContent='Step '+(i+1)+' of '+N;document.getElementById('qintro').style.display=i===0?'':'none';qb.hidden=i===0;qn.hidden=i===N-1;qs.hidden=i!==N-1;m.scrollTop=0;var el=steps[i].querySelector('input:checked')||steps[i].querySelector('input,textarea,select');if(el)el.focus({preventScroll:true});}
+function show(i,nofocus){cur=i;steps.forEach(function(s,k){s.classList.toggle('on',k===i)});document.getElementById('qbar').style.width=((i+1)/N*100)+'%';document.getElementById('qcount').textContent='Step '+(i+1)+' of '+N;document.getElementById('qintro').style.display=i===0?'':'none';qb.hidden=i===0;qn.hidden=i===N-1;qs.hidden=i!==N-1;if(nofocus)return;if(pn.getBoundingClientRect().top<0)pn.scrollIntoView({block:'start'});var el=steps[i].querySelector('input:checked')||steps[i].querySelector('input,textarea,select');if(el)el.focus({preventScroll:true});}
 function stepOk(){var els=steps[cur].querySelectorAll('input,textarea,select');for(var k=0;k<els.length;k++){if(!els[k].checkValidity()){els[k].reportValidity();return false}}return true}
 qn.addEventListener('click',function(){if(stepOk())show(cur+1)});
 qb.addEventListener('click',function(){if(cur>0)show(cur-1)});
 steps.forEach(function(s){if(!s.hasAttribute('data-auto'))return;s.addEventListener('change',function(e){if(e.target.type!=='radio')return;setTimeout(function(){if(steps[cur]===s)show(cur+1)},280)})});
 fm.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;e.preventDefault();if(cur<N-1)qn.click();});
-fm.addEventListener('submit',function(e){e.preventDefault();if(cur<N-1){qn.click();return}if(!stepOk())return;var inc=(fm.querySelector('input[name=income]:checked')||{}).value,inv=(fm.querySelector('input[name=inv]:checked')||{}).value,dq=(inc==='u150'||(inv==='free'&&(inc==='150-250')));sent=true;document.getElementById('form').style.display='none';document.getElementById(dq?'dq':'done').style.display='block';m.scrollTop=0;});
+fm.addEventListener('submit',function(e){e.preventDefault();if(cur<N-1){qn.click();return}if(!stepOk())return;var inc=(fm.querySelector('input[name=income]:checked')||{}).value,inv=(fm.querySelector('input[name=inv]:checked')||{}).value,dq=(inc==='u150'||(inv==='free'&&(inc==='150-250')));sent=true;document.getElementById('form').style.display='none';document.getElementById(dq?'dq':'done').style.display='block';pn.scrollIntoView({block:'start'});});
+show(0,true);
+document.querySelectorAll('[data-apply]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pn.scrollIntoView({block:'start'});if(!sent){var el=steps[cur].querySelector('input:checked')||steps[cur].querySelector('input,textarea,select');if(el)el.focus({preventScroll:true});}});});
+var stick=document.querySelector('.stick');
+if(stick&&'IntersectionObserver' in window){new IntersectionObserver(function(en){stick.style.visibility=en[0].isIntersecting?'hidden':''}).observe(ap);}
 var t=document.getElementById('tog');
 t.addEventListener('click',function(){var on=document.body.classList.toggle('review');t.textContent=on?'Hide approval flags':'Show approval flags';});
 </script>
