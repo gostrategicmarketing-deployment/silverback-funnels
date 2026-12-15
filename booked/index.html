@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000;--ink:#fff;--mute:#b9b9b9;--line:#262626;--card:#0d0d0d;--pink:#FF00EA;--flag:#ffe14d}
 *{box-sizing:border-box}
@@ -78,6 +78,52 @@ details p{margin:0;padding:0 0 16px;color:var(--mute)}
 footer{padding:36px 0 110px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
 footer p{margin:0 0 10px}
 footer a{margin-right:14px}
+/* ===== Editorial layer, matches /vsl/ (Phil 2026-12-15) ===== */
+:root{--bg:#050505;--ink:#F4EFE7;--mute:#a8a39b;--line:#2a2724;--card:transparent;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--text:"Source Serif 4",Georgia,serif}
+body{font-family:var(--text);font-size:19px;line-height:1.68}
+.wrap{max-width:700px;padding:0 22px}
+.wide{max-width:980px;padding:0 22px}
+header{padding:22px 0 0}
+.masthead{display:flex;justify-content:center;padding-bottom:18px;border-bottom:1px solid var(--line);position:relative}
+.masthead:after{content:"";position:absolute;left:22px;right:22px;bottom:-4px;border-bottom:1px solid var(--line)}
+.logo{width:104px;height:104px}
+@media(max-width:719px){.logo{width:84px;height:84px}}
+.eyebrow{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.26em;color:var(--pink)}
+h1,h2,h3{font-family:var(--serif);text-transform:none;font-weight:500;letter-spacing:-.012em;line-height:1.12}
+h1{font-size:clamp(34px,6.2vw,56px);line-height:1.06}
+h2{font-size:clamp(28px,4.6vw,40px)}
+h3{font-size:22px;letter-spacing:0;font-weight:500}
+h1 .pink,h2 .pink{font-style:italic}
+.hero{padding:56px 0 36px}
+.rule{width:40px;height:1px;margin:22px auto 6px}
+.video{border-radius:2px;border:1px solid var(--line);background:linear-gradient(160deg,#141210,#050505 60%)}
+.video .play{width:68px;height:68px;background:transparent;border:1px solid var(--ink)}
+.video .play:after{border-left-color:var(--ink);border-left-width:18px;border-top-width:11px;border-bottom-width:11px;margin-left:5px}
+.video .cap{font-family:Inter,system-ui,sans-serif}
+.facts{border-radius:0;border-left:0;border-right:0;border-color:var(--line)}
+.facts b{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.24em}
+.facts span{font-family:var(--serif);font-weight:500;font-size:18px}
+.btn{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:.2em;border-radius:2px;color:#050505}
+.micro{font-family:Inter,system-ui,sans-serif;font-size:12.5px}
+section{padding:72px 0}
+section h2{margin:10px 0 22px}
+section p{margin:0 0 18px}
+.card{border:0;border-top:1px solid var(--ink);border-radius:0;padding:18px 0 6px;background:none}
+.card .n{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;letter-spacing:0}
+.card p{font-size:17px}
+.grid{gap:10px 32px}
+.list li{padding:16px 0 16px 30px}
+.list li:before{top:30px;left:0;width:16px;height:1px;border-radius:0}
+.list li strong{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.3;margin-bottom:2px}
+.list li span{font-size:17px}
+summary{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.35;padding:20px 0}
+summary:after{font-family:Inter,sans-serif;font-weight:300}
+details p{font-size:17.5px}
+.final{padding:88px 0}
+.sig{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px}
+.sig span{font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+footer{font-family:Inter,system-ui,sans-serif}
+@media(max-width:719px){body{font-size:18px}section{padding:56px 0}.hero{padding:40px 0 28px}}
 /* review layer: strip .flag, .slot, .revonly and the toggle from any production build */
 .flag{display:none;background:var(--flag);color:#111;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle;text-transform:none;letter-spacing:0;font-style:normal;line-height:1.4}
 body.review .flag{display:inline-block}
@@ -92,7 +138,7 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:12px
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wide"><div class="brand"><img class="logo" src="../assets/silverback-logo.png" width="96" height="96" alt="Silverback Coaching by Ali Gilbert"></div></div></header>
+<header><div class="wide masthead"><div class="brand"><img class="logo" src="../assets/silverback-logo.png" width="96" height="96" alt="Silverback Coaching by Ali Gilbert"></div></div></header>
 
 <main id="main">
 
@@ -101,7 +147,6 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:12px
     <div class="eyebrow">You're booked</div>
     <h1>You're on my calendar. <span class="pink">Watch this before we talk.</span></h1>
     <div class="rule"></div>
-    <p class="sub">Thank you for applying. I'll have read your application before the call, so you won't be repeating yourself. Here's what happens next, in about two and a half minutes.<span class="flag">Qualified applicants go straight from the survey to the calendar (Phil, 2026-11-29); this page is that calendar's redirect. "I read every application": cleared, Ali 11-20 (F20). Call length 60 minutes: Phil, 2026-11-29. No response time (BAN-B18)</span></p>
     <div class="video" role="img" aria-label="Video placeholder: a short welcome from Ali Gilbert">
       <div class="play"></div>
       <div class="cap">A short welcome from Ali, about two and a half minutes. Captions on.</div>
@@ -114,7 +159,7 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:12px
     <p class="micro revonly">Review only: if the calendar redirect passes ?day=&amp;date=&amp;time=&amp;tz= (set it up when we duplicate the calendar), the "When" box shows his booked time; otherwise it says "In your confirmation email". Call length 60 minutes: Phil, 2026-11-29.</p>
     <div class="slot">
       <h3>[PRODUCTION] Until Ali's video is uploaded</h3>
-      <p>Do not ship a play button that doesn't play. Remove the video block and change the headline to "You're on my calendar. Here's what happens next." and the sub line's last sentence to nothing (red team 11-29, P0).</p>
+      <p>Do not ship a play button that doesn't play. Remove the video block and change the headline to "You're on my calendar. Here's what happens next." (red team 11-29, P0). The sub line was cut 2026-12-15.</p>
     </div>
   </div>
 </section>
@@ -170,11 +215,7 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:12px
   <div class="wrap">
     <div class="eyebrow">Before the call</div>
     <h2>Questions</h2>
-    <details><summary>Who will I be talking to?</summary><p>Me. I take the strategy calls myself. If we work together, day to day you'll work with one of my coaches, and you'll know who before you commit.<span class="flag">Ali 11-20 (F20); "know who before you commit" is the v3 page promise, [ALI + JOSH: confirm] (APPROVALS Ali 6)</span></p></details>
-    <details><summary>Is this a sales call?</summary><p>Partly, and I'd rather say so. Most of it is me listening. If it's a fit, I'll tell you what it costs and what you get. If it isn't, I'll say so. Booking commits you to nothing.</p></details>
-    <details><summary>What does it cost?</summary><p>I lay out every option and exactly what it costs on the call, before you decide anything. No surprise invoices.<span class="flag">No price on this page: Phil, 2026-11-29. Cost is covered on the call only</span></p></details>
     <details><summary>I'm on a prescription, or I already have a doctor I trust.</summary><p>We don't start, change or stop medication. That stays between you and your doctor. We coach and coordinate; licensed clinicians make every medical decision.</p></details>
-    <details><summary>Do I need to be in shape for the call?</summary><p>No. There's no fitness test, and nothing to prepare.</p></details>
     <details><summary>Something changed in my application. Should I tell you?</summary><p>Yes. Reply to my email with anything you want me to know before we talk. Please don't send medical files or lab results. Keep those for your licensed provider.</p></details>
   </div>
 </section>
