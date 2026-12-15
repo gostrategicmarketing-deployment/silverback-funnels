@@ -34,6 +34,8 @@ h3{font-size:18px;letter-spacing:.02em}
 header{padding:20px 0 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
 .mark{width:34px;height:34px;border:2px solid var(--pink);border-radius:8px;display:grid;place-items:center;color:var(--pink);font-weight:900;font-size:13px;letter-spacing:0}
+.logo{display:block;width:128px;height:128px}
+@media(max-width:719px){.logo{width:96px;height:96px}}
 .hero{padding:44px 0 28px;text-align:center}
 .hero h1{margin:14px 0 14px}
 .hero p.sub{font-size:20px;margin:0 auto;max-width:520px}
@@ -88,8 +90,6 @@ body.review .revonly{display:block}
 body.review .slot{display:block;border:2px dashed var(--flag);border-radius:12px;padding:18px;margin-top:22px;background:#171400}
 .slot h3{color:var(--flag)}
 .tog{position:fixed;left:12px;bottom:12px;z-index:30;background:#222;color:#fff;border:1px solid #555;border-radius:999px;padding:9px 14px;font:600 12px Inter,sans-serif;cursor:pointer}
-.stick{position:fixed;left:0;right:0;bottom:0;background:#000d;border-top:1px solid var(--line);padding:10px 16px;display:none;z-index:20;backdrop-filter:blur(8px)}
-@media(max-width:719px){.stick{display:block}.tog{bottom:70px}}
 /* application modal */
 .modal{position:fixed;inset:0;background:#000e;display:none;z-index:50;overflow:auto;padding:20px 16px}
 .modal.on{display:block}
@@ -105,7 +105,6 @@ textarea{min-height:76px}
 /* application inline, not a pop-up (2026-12-13, as production 2026-12-06) */
 .apply{padding:56px 0 72px;border-top:1px solid var(--line);scroll-margin-top:12px}
 .apply .panel{scroll-margin-top:12px}
-@media(max-width:719px){.apply{padding-bottom:96px}}
 /* survey steps */
 .qhead{margin:6px 0 4px}
 .qcount{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
@@ -113,7 +112,7 @@ textarea{min-height:76px}
 .prog i{display:block;height:100%;width:0;background:var(--pink);transition:width .25s}
 .qstep{display:none;min-height:150px}
 .qstep.on{display:block}
-.qstep .q,.qstep legend.q{display:block;font-size:21px;line-height:1.25;font-weight:800;margin:22px 0 14px;padding:0}
+.qstep .q,.qstep legend.q,.qstep div.q{display:block;font-size:21px;line-height:1.25;font-weight:800;margin:22px 0 14px;padding:0}
 .opt{display:flex;align-items:center;gap:12px;border:1px solid #3a3a3a;border-radius:10px;padding:13px 16px;margin:0 0 10px;font-weight:600;font-size:16px;cursor:pointer;min-height:52px}
 .opt:hover{border-color:#777}
 .opt input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--pink)}
@@ -127,16 +126,14 @@ textarea{min-height:76px}
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wide"><div class="brand"><span class="mark">SB</span>Silverback Coaching</div></div></header>
+<header><div class="wide"><div class="brand"><img class="logo" src="../assets/silverback-logo.png" width="96" height="96" alt="Silverback Coaching by Ali Gilbert"></div></div></header>
 
 <main id="main">
 <section class="hero" style="border:0">
   <div class="wrap">
     <div class="eyebrow">Men's health and performance coaching</div>
-    <h1 style="font-size:clamp(30px,6.4vw,52px)">The more successful you get, the fewer people tell you the truth. <span class="pink" style="white-space:nowrap">I will.</span></h1>
+    <h1 style="font-size:clamp(30px,6.4vw,52px)">The more successful you get, the fewer people tell you the truth. <span class="pink" style="white-space:nowrap">I will.</span><span class="flag">v4 voice pass 2026-11-28: headline is Ali's own line, cleaned of profanity and turned to "you" (Instagram post A: "The more successful they become, the fewer people tell them the truth."). v3's "You don't need one more thing to manage" was the owners' finding, not her words. 2026-12-15: sub-paragraph and "Watch this first" line cut above the VSL (feedback via Phil: too much text before the video)</span></h1>
     <div class="rule"></div>
-    <p class="sub">I'm Ali Gilbert. I coach men who run hedge funds, private equity firms and their own companies. The biggest request I get from our guys? They don't want to have to think. So my team and I run training, food and recovery as one plan, and coordinate lab work with licensed providers.<span class="flag">v4 voice pass 2026-11-28: headline is Ali's own line, cleaned of profanity and turned to "you" (Instagram post A: "The more successful they become, the fewer people tell them the truth."). v3's "You don't need one more thing to manage" was the owners' finding, not her words. Line two names the avatar. Ali's request line verbatim, call 2026-11-20</span></p>
-    <p style="font-weight:700;margin:20px 0 0;font-size:15px">Watch this first. It's about seven minutes.</p>
     <div class="video" role="img" aria-label="VSL placeholder">
       <div class="play"></div>
       <div class="cap"><span class="flag">VIDEO SLOT: Silverback 02 - VSL Script (v5), Final Drafts folder, about seven minutes, not yet filmed. Captions on, autoplay off.</span></div>
@@ -351,11 +348,9 @@ textarea{min-height:76px}
       <div class="eyebrow"></div>
       <h2 id="mt" style="margin-top:8px">Book a call</h2>
       <p class="mute" id="qintro" style="font-size:15px">It's by application. Answer a few questions first, so I've read your situation before we talk. Then you pick a time with me. Please don't include medical diagnoses or lab files here.</p>
-      <div class="qhead" aria-hidden="true"><div class="qcount" id="qcount">Step 1 of 11</div><div class="prog"><i id="qbar"></i></div></div>
+      <div class="qhead" aria-hidden="true"><div class="qcount" id="qcount">Step 1 of 7</div><div class="prog"><i id="qbar"></i></div></div>
       <form id="f" novalidate>
-        <div class="qstep on"><label class="q" for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
-        <div class="qstep"><label class="q" for="f-mobile">Mobile</label><input id="f-mobile" name="mobile" required type="tel" inputmode="tel" autocomplete="tel"></div>
-        <div class="qstep"><label class="q" for="f-email">Email</label><input id="f-email" name="email" required type="email" autocomplete="email"></div>
+        <div class="qstep on"><div class="q">Your details</div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"><label for="f-mobile">Mobile</label><input id="f-mobile" name="mobile" required type="tel" inputmode="tel" autocomplete="tel"><label for="f-email">Email</label><input id="f-email" name="email" required type="email" autocomplete="email"></div>
         <div class="qstep"><label class="q" for="f-role">What do you do? (role, company, rough size)</label><input id="f-role" name="role" required autocomplete="organization-title"></div>
         <div class="qstep"><label class="q" for="f-why">What made you apply now, and what are you looking for?</label><textarea id="f-why" name="why" required placeholder="A sentence or two is plenty. No medical details, please."></textarea></div>
         <div class="qstep" data-auto><fieldset><legend class="q">What matters most to you right now?</legend>
@@ -364,7 +359,6 @@ textarea{min-height:76px}
           <label class="opt"><input type="radio" name="goal" value="Golf performance">Golf performance</label>
           <label class="opt"><input type="radio" name="goal" value="Longevity and clarity">Longevity and clarity</label>
           <label class="opt"><input type="radio" name="goal" value="Something else">Something else</label></fieldset></div>
-        <div class="qstep"><label class="q" for="f-tried">What have you already tried? (optional)</label><input id="f-tried" name="tried" placeholder="Programs, coaches, diets, apps"></div>
         <div class="qstep" data-auto><fieldset><legend class="q">Who else weighs in on a decision like this?</legend>
           <label class="opt"><input type="radio" name="who" value="Just me">Just me</label>
           <label class="opt"><input type="radio" name="who" value="My spouse or partner">My spouse or partner</label>
@@ -377,11 +371,6 @@ textarea{min-height:76px}
           <label class="opt"><input type="radio" name="income" value="500-1m">$500K to $999K</label>
           <label class="opt"><input type="radio" name="income" value="1m+">$1M or more</label>
           <label class="opt"><input type="radio" name="income" value="na">Prefer not to say</label></fieldset></div>
-        <div class="qstep" data-auto><fieldset><legend class="q">Silverback is premium, team-based coaching. If it's the right fit, are you ready to invest in it?</legend>
-          <label class="opt"><input type="radio" name="inv" value="yes" required>Yes, if it's the right fit</label>
-          <label class="opt"><input type="radio" name="inv" value="cost">I'd want to understand the cost first</label>
-          <label class="opt"><input type="radio" name="inv" value="free">I'm looking for something low-cost or free</label></fieldset>
-          <p class="micro revonly">Review only (survey v3, 2026-11-29): "Under $150K", or "low-cost or free" with $150K to $249K, = not qualified, sent to the not-a-fit page instead of the calendar. Cutoff for Josh and Ali to confirm. See ../../2026-11-29 - Survey Qualifying and Not-a-Fit Page/SURVEY-v3.md</p></div>
         <div class="qstep" style="padding-top:12px">
           <div class="chk"><input type="checkbox" id="c1" name="email_ok" required><label for="c1" style="font-weight:400;margin:0">I agree to be contacted by email about my application.</label></div>
           <div class="chk" style="align-items:flex-start"><input type="checkbox" id="c2" name="sms_ok" style="margin-top:4px"><label for="c2" style="font-weight:400;margin:0">I agree to receive recurring text messages from Silverback Coaching (CWAG Ventures LLC) about my application and call. Consent is not a condition of purchase. Message frequency varies. Msg and data rates may apply. Reply STOP to cancel, HELP for help. See <a href="https://ali-gilbert.com/privacy-policy" style="color:inherit">Privacy</a> and <a href="https://ali-gilbert.com/terms-of-service" style="color:inherit">Terms</a>.</label></div>
@@ -423,7 +412,6 @@ textarea{min-height:76px}
 </footer>
 
 <button class="tog" id="tog" type="button">Show approval flags</button>
-<div class="stick"><a class="btn block" href="#apply" data-apply>Book a call</a></div>
 
 
 <script>
@@ -435,11 +423,9 @@ qn.addEventListener('click',function(){if(stepOk())show(cur+1)});
 qb.addEventListener('click',function(){if(cur>0)show(cur-1)});
 steps.forEach(function(s){if(!s.hasAttribute('data-auto'))return;s.addEventListener('change',function(e){if(e.target.type!=='radio')return;setTimeout(function(){if(steps[cur]===s)show(cur+1)},280)})});
 fm.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;e.preventDefault();if(cur<N-1)qn.click();});
-fm.addEventListener('submit',function(e){e.preventDefault();if(cur<N-1){qn.click();return}if(!stepOk())return;var inc=(fm.querySelector('input[name=income]:checked')||{}).value,inv=(fm.querySelector('input[name=inv]:checked')||{}).value,dq=(inc==='u150'||inc==='150-250');sent=true;qs.disabled=true;location.href=dq?'https://ali-gilbert.com/foundations-page':'../booked/';});
+fm.addEventListener('submit',function(e){e.preventDefault();if(cur<N-1){qn.click();return}if(!stepOk())return;var inc=(fm.querySelector('input[name=income]:checked')||{}).value,dq=(inc==='u150'||inc==='150-250');sent=true;qs.disabled=true;location.href=dq?'https://ali-gilbert.com/foundations-page':'../booked/';});
 show(0,true);
 document.querySelectorAll('[data-apply]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pn.scrollIntoView({block:'start'});if(!sent){var el=steps[cur].querySelector('input:checked')||steps[cur].querySelector('input,textarea,select');if(el)el.focus({preventScroll:true});}});});
-var stick=document.querySelector('.stick');
-if(stick&&'IntersectionObserver' in window){new IntersectionObserver(function(en){stick.style.visibility=en[0].isIntersecting?'hidden':''}).observe(ap);}
 var t=document.getElementById('tog');
 t.addEventListener('click',function(){var on=document.body.classList.toggle('review');t.textContent=on?'Hide approval flags':'Show approval flags';});
 </script>
