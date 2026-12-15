@@ -54,7 +54,7 @@ em{font-style:italic}
 .btn:after{content:none}
 .btn:hover{transform:translateY(-2px);background:#ff33ee}
 .btn.plain:after{content:none}
-.micro{font-size:13.5px;margin-top:12px}
+.micro{font-size:15px;margin-top:12px}
 .dark .micro,.hero .micro{color:var(--mute-dark)}
 /* top bar */
 .topbar{position:absolute;top:0;left:0;right:0;z-index:5}
@@ -78,12 +78,21 @@ em{font-style:italic}
 .video .play{width:88px;height:88px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,0,234,.15),0 0 0 28px rgba(255,0,234,.06)}
 .video .play:after{content:"";border-left:24px solid #050505;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:7px}
 .video .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12.5px;color:var(--mute-dark);letter-spacing:.06em}
+.video .vsl-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent}
+.vsl-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;margin:0;padding:0;border:0;background:rgba(0,0,0,.34);color:#fff;font:inherit;cursor:pointer}
+.vsl-cover .big-play{width:clamp(76px,19%,132px);height:auto;aspect-ratio:1;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 34px rgba(0,0,0,.55);animation:vslpulse 1.8s ease-out infinite}
+.vsl-cover .big-play svg{width:46%;height:46%;margin-left:8%;fill:#000}
+.vsl-cover .big-label{font-family:var(--label);font-size:clamp(18px,2.4vw,22px);letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,.8);color:#fff;padding:9px 18px}
+.vsl-cover:hover .big-play{filter:brightness(1.1)}
+.vsl-cover:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+@keyframes vslpulse{0%{outline:0 solid rgba(255,255,255,.65);outline-offset:0}100%{outline:3px solid rgba(255,255,255,0);outline-offset:18px}}
+@media (prefers-reduced-motion:reduce){.vsl-cover .big-play{animation:none}}
 .vid-note{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--label);font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--mute-dark)}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--line-dark)}
 .pillars div{padding:26px 24px 30px 0}
 .pillars div+div{padding-left:24px;border-left:1px solid var(--line-dark)}
 .pillars b{display:block;font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.01em;margin-bottom:4px}
-.pillars span{font-size:15px;color:var(--mute-dark)}
+.pillars span{font-size:16px;color:var(--mute-dark)}
 /* credential strip */
 .creds{background:var(--dark2);border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:22px 0}
 .creds ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;font-family:var(--label);font-size:18px;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:var(--mute-dark)}
@@ -147,9 +156,9 @@ em{font-style:italic}
 .quote blockquote{margin:0;font-family:var(--display);font-size:clamp(24px,2.3vw,31px);line-height:1.25;letter-spacing:-.01em}
 .quote blockquote:before{content:"\201C";display:block;font-size:72px;line-height:.6;height:34px;color:var(--pink-ink)}
 .quote:nth-child(1) blockquote:before{color:var(--pink)}
-.quote figcaption{display:flex;align-items:center;gap:14px;font-size:14px}
+.quote figcaption{display:flex;align-items:center;gap:14px;font-size:16px}
 .quote figcaption i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--label);font-size:20px;background:#000;color:var(--pink);border:1px solid var(--pink)}
-.quote figcaption b{display:block;font-size:15px}
+.quote figcaption b{display:block;font-size:16px}
 .quote figcaption span{color:var(--mute-cream)}
 .quote:nth-child(1) figcaption span{color:var(--mute-dark)}
 /* 07 okay to want it */
@@ -209,7 +218,7 @@ details p{margin:0;padding:0 48px 26px 0;color:var(--mute-cream);font-size:17px}
 .qstep.on{display:block}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 .qstep .q,.qstep legend.q,.qstep div.q{display:block;font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,28px);line-height:1.2;margin:24px 0 18px;padding:0;letter-spacing:-.01em}
-label{display:block;font-size:14px;font-weight:700;margin:14px 0 7px;letter-spacing:.02em}
+label{display:block;font-size:15px;font-weight:700;margin:14px 0 7px;letter-spacing:.02em}
 input,textarea,select{width:100%;background:#000;color:var(--on-dark);border:1px solid rgba(255,255,255,.2);border-radius:2px;padding:15px 16px;font:inherit;font-size:16px;transition:border-color .2s}
 input:focus,textarea:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px rgba(255,0,234,.18)}
 textarea{min-height:120px;resize:vertical}
@@ -217,9 +226,9 @@ textarea{min-height:120px;resize:vertical}
 .opt:hover{border-color:rgba(255,255,255,.45)}
 .opt input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--pink)}
 .opt:has(input:checked){border-color:var(--pink);background:rgba(255,0,234,.1)}
-.chk{display:flex;gap:12px;align-items:center;margin:14px 0;font-size:14.5px;line-height:1.5}
+.chk{display:flex;gap:12px;align-items:center;margin:14px 0;font-size:16px;line-height:1.5}
 .chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--pink)}
-.chk label{font-size:14.5px;letter-spacing:0}
+.chk label{font-size:16px;letter-spacing:0}
 .qnav{display:flex;gap:10px;margin-top:24px}
 .qnav .btn{flex:1;padding:18px 22px}
 .qnav .back{flex:0 0 auto;background:none;color:var(--on-dark);border:1px solid rgba(255,255,255,.3);box-shadow:none}
@@ -229,7 +238,7 @@ textarea{min-height:120px;resize:vertical}
 .done.on{display:block}
 .panel a{color:var(--on-dark)}
 /* footer */
-footer{background:var(--black);border-top:1px solid var(--line-dark);padding:44px 0 110px;color:var(--mute-dark);font-size:13px}
+footer{background:var(--black);border-top:1px solid var(--line-dark);padding:44px 0 110px;color:var(--mute-dark);font-size:15px}
 footer .row{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}
 footer img{width:56px;height:56px;flex:none}
 footer p{margin:0 0 10px;max-width:760px}
@@ -272,15 +281,14 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:14px
   .hero .vid{grid-area:video}
   .hero .lede{grid-area:lede;margin:4px 0 0}
   .hero h1{font-size:clamp(40px,11vw,46px)}
-  .kicker{font-size:11px;letter-spacing:.18em}
+  .kicker{font-size:15px;letter-spacing:.14em}
   .hero .ctawrap{grid-area:cta}
   .hero .btn,.final-head .btn{width:100%}
-  .vid-note{font-size:11px;letter-spacing:.1em}
   .pillars{margin-top:48px}
   .pillars div,.pillars div+div{padding:20px 14px 22px 0}
   .pillars div:nth-child(even){padding-left:14px}
   .pillars b{font-size:22px}
-  .creds ul{gap:8px 22px;font-size:11px}
+  .creds ul{gap:8px 22px;font-size:15px;letter-spacing:2px}
   .creds li+li:before{display:none}
   .duo,.quotes,.fitgrid,.cred-list{grid-template-columns:1fr}
   .timeline{grid-template-columns:1fr}
@@ -308,15 +316,13 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:14px
         <div class="kicker"><i></i>Fitness &amp; performance coaching for men 40+</div>
         <h1>Get strong. Look sharp. <em>Walk into every room like you own it.</em><span class="flag">2026-12-15 Phil: hero must say fitness and sell the transformation. NEW headline built on Ali's own line "They just want to walk into the room like they own it" (VSL v5 / call 11-20). Ali to OK. Old headline ("The more successful you get... I will.") moved to Meet Ali</span></h1>
         <p class="lede">My team runs your <strong>training, your food and your recovery</strong>, built around flights, client dinners and hotel gyms.<span class="flag">NEW sub line, Ali to OK. Built from her lines: "My team runs the training, the food and the recovery", "We adapt to you"</span></p>
-        <div class="ctawrap"><a class="btn" href="#apply" data-apply>Apply for a call</a>
-        <div class="micro">A few short questions, then you pick a time with me.</div></div>
+        <div class="ctawrap"><a class="btn" href="#apply" data-apply>Apply for a call</a></div>
       </div>
       <div class="vid">
-        <div class="video" role="img" aria-label="Video: Ali Gilbert explains how Silverback coaching works">
-          <div class="play"></div>
-          <div class="cap"><span class="flag">VIDEO SLOT: Silverback 02 - VSL Script (v5), Final Drafts folder, about seven minutes, not yet filmed. Captions on, autoplay off.</span></div>
+        <div class="video">
+          <video class="vsl-video" muted playsinline autoplay loop preload="metadata" aria-label="Video: Ali Gilbert explains how Silverback coaching works"></video>
+          <div class="cap"><span class="flag">VIDEO SLOT: Silverback 02 - VSL Script (v5), not yet filmed. Set the video's src when it exists: it plays muted on load under the play button; a click restarts it from 0 with sound (same as U365).</span></div>
         </div>
-        <div class="vid-note"><span>Watch first: Ali on how it works</span><span>About 7 min</span></div>
       </div>
     </div>
     <div class="pillars">
@@ -487,6 +493,15 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:14px
   </div>
 </footer>
 
+<script>
+// VSL: plays muted as a preview under a big play button. The click restarts it with sound (U365 pattern).
+(function(){var v=document.querySelector('.vsl-video');if(!v)return;
+var b=document.createElement('button');b.type='button';b.className='vsl-cover';b.setAttribute('aria-label','Play the video with sound');
+b.innerHTML='<span class="big-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></span><span class="big-label">Click to play with sound</span>';
+v.parentNode.appendChild(b);v.controls=false;v.muted=true;v.loop=true;
+if(v.currentSrc||v.getAttribute('src')){var p=v.play();if(p)p.catch(function(){})}
+b.addEventListener('click',function(){b.remove();v.loop=false;v.currentTime=0;v.muted=false;v.controls=true;var p=v.play();if(p)p.catch(function(){})});})();
+</script>
 <button class="tog" id="tog" type="button">Show approval flags</button>
 
 <script>
