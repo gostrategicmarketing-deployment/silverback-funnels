@@ -435,7 +435,7 @@ qn.addEventListener('click',function(){if(stepOk())show(cur+1)});
 qb.addEventListener('click',function(){if(cur>0)show(cur-1)});
 steps.forEach(function(s){if(!s.hasAttribute('data-auto'))return;s.addEventListener('change',function(e){if(e.target.type!=='radio')return;setTimeout(function(){if(steps[cur]===s)show(cur+1)},280)})});
 fm.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;e.preventDefault();if(cur<N-1)qn.click();});
-fm.addEventListener('submit',function(e){e.preventDefault();if(cur<N-1){qn.click();return}if(!stepOk())return;var inc=(fm.querySelector('input[name=income]:checked')||{}).value,inv=(fm.querySelector('input[name=inv]:checked')||{}).value,dq=(inc==='u150'||(inv==='free'&&(inc==='150-250')));sent=true;qs.disabled=true;location.href=dq?'../application-received/':'../booked/';});
+fm.addEventListener('submit',function(e){e.preventDefault();if(cur<N-1){qn.click();return}if(!stepOk())return;var inc=(fm.querySelector('input[name=income]:checked')||{}).value,inv=(fm.querySelector('input[name=inv]:checked')||{}).value,dq=(inc==='u150'||inc==='150-250');sent=true;qs.disabled=true;location.href=dq?'https://ali-gilbert.com/foundations-page':'../booked/';});
 show(0,true);
 document.querySelectorAll('[data-apply]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pn.scrollIntoView({block:'start'});if(!sent){var el=steps[cur].querySelector('input:checked')||steps[cur].querySelector('input,textarea,select');if(el)el.focus({preventScroll:true});}});});
 var stick=document.querySelector('.stick');

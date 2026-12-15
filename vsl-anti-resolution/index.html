@@ -413,7 +413,7 @@ function closeM(){m.classList.remove('on');document.body.classList.remove('lock'
 document.querySelectorAll('[data-apply]').forEach(function(a){a.addEventListener('click',openM)});
 document.getElementById('close').addEventListener('click',closeM);
 document.addEventListener('keydown',function(e){if(!m.classList.contains('on'))return;if(e.key==='Escape'){closeM();return}if(e.key==='Tab'){var f=focusables();if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var inc=document.getElementById('f-inc').value,inv=(document.querySelector('input[name=inv]:checked')||{}).value,dq=(inc==='u150'||(inv==='free'&&(inc==='150-250')));document.getElementById('form').style.display='none';document.getElementById(dq?'dq':'done').style.display='block';m.scrollTop=0;});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var inc=document.getElementById('f-inc').value,inv=(document.querySelector('input[name=inv]:checked')||{}).value,dq=(inc==='u150'||inc==='150-250');document.getElementById('form').style.display='none';document.getElementById(dq?'dq':'done').style.display='block';m.scrollTop=0;});
 var t=document.getElementById('tog');
 t.addEventListener('click',function(){var on=document.body.classList.toggle('review');t.textContent=on?'Hide approval flags':'Show approval flags';});
 </script>
