@@ -338,7 +338,7 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:14px
     <div id="form">
       <h2 id="mt">Your application</h2>
       <p class="mute" id="qintro" style="font-size:15px">It's by application. Answer a few questions first, so I've read your situation before we talk. Then you pick a time with me.</p>
-      <div class="qhead" aria-hidden="true"><div class="qcount" id="qcount">Step 1 of 6</div><div class="prog"><i id="qbar"></i></div></div>
+      <div class="qhead" aria-hidden="true"><div class="qcount" id="qcount">Step 1 of 7</div><div class="prog"><i id="qbar"></i></div></div>
       <form id="f" novalidate>
         <div class="qstep on" data-auto><fieldset><legend class="q">What matters most to you right now?</legend>
           <label class="opt"><input type="radio" name="goal" value="Strength and body composition" required>Strength and body composition</label>
@@ -361,7 +361,8 @@ body.review .slot{display:block;border:2px dashed var(--flag);border-radius:14px
           <p class="micro revonly">Review only (2026-12-15, Phil): replaces "Who else weighs in?". Routing still uses income only (Josh/Ali 2026-12-14): under $250K goes to Foundations whatever this answer is.</p></div>
         <div class="qstep"><label class="q" for="f-role">What do you do? (role, company, rough size)</label><input id="f-role" name="role" required autocomplete="organization-title"></div>
         <div class="qstep"><label class="q" for="f-why">What made you apply now, and what are you looking for?</label><textarea id="f-why" name="why" required placeholder="A sentence or two is plenty. No medical details, please."></textarea></div>
-        <div class="qstep"><div class="q">Last step: your details</div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"><label for="f-mobile">Mobile</label><input id="f-mobile" name="mobile" required type="tel" inputmode="tel" autocomplete="tel"><label for="f-email">Email</label><input id="f-email" name="email" required type="email" autocomplete="email">
+        <div class="qstep"><div class="q">Almost done. Where should we send your details?</div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"><label for="f-email">Email</label><input id="f-email" name="email" required type="email" autocomplete="email"></div>
+        <div class="qstep"><div class="q">Last step: your mobile</div><label for="f-mobile">Mobile</label><input id="f-mobile" name="mobile" required type="tel" inputmode="tel" autocomplete="tel"><p class="micro" style="margin:6px 0 0">So we can text you to confirm your call.</p>
           <div style="padding-top:12px">
           <div class="chk"><input type="checkbox" id="c1" name="email_ok" required><label for="c1" style="font-weight:400;margin:0">I agree to be contacted by email about my application.</label></div>
           <div class="chk" style="align-items:flex-start"><input type="checkbox" id="c2" name="sms_ok" style="margin-top:4px"><label for="c2" style="font-weight:400;margin:0">I agree to receive recurring text messages from Silverback Coaching (CWAG Ventures LLC) about my application and call. Consent is not a condition of purchase. Message frequency varies. Msg and data rates may apply. Reply STOP to cancel, HELP for help. See <a href="https://ali-gilbert.com/privacy-policy" style="color:inherit">Privacy</a> and <a href="https://ali-gilbert.com/terms-of-service" style="color:inherit">Terms</a>.</label></div>
